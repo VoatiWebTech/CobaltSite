@@ -126,33 +126,6 @@ section{padding-block:88px;border-top:1px solid var(--line)}
 .scale div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;min-width:0}
 .scale small{color:var(--muted);font-size:11px;letter-spacing:.1em;white-space:nowrap}
 
-/* templates */
-.thead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:28px}
-.filters button{font:600 12px var(--body);letter-spacing:.06em;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
-.filters button[aria-pressed="true"]{color:#1A1205;background:var(--gold);border-color:var(--gold)}
-.filters button em{font-style:normal;opacity:.65;margin-left:4px}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:24px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.tile:hover{border-color:var(--line2);transform:translateY(-2px)}
-.tile button.thumb{all:unset;cursor:zoom-in;display:grid;place-items:center;height:250px;background:#030915;padding:14px}
-.tile button.thumb:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-.tile button.thumb{overflow:hidden;box-sizing:border-box}
-.tile img{height:100%;max-height:222px;width:auto;max-width:100%;object-fit:contain;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.tile .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
-.tile b{font-size:13.5px;font-weight:600}
-.tile small{display:block;font-size:11.5px;color:var(--muted)}
-.tile a{font-size:12px;font-weight:600;color:var(--gold);text-decoration:none;white-space:nowrap}
-.tile a:hover{text-decoration:underline}
-
-/* lightbox */
-.lb{position:fixed;inset:0;z-index:50;background:rgba(1,4,12,.92);display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 24px 24px}
-.lb[hidden]{display:none}
-.lb figure{margin:0;display:grid;gap:14px;justify-items:center;max-width:min(1100px,100%)}
-.lb img{max-height:78vh;width:auto;border-radius:6px}
-.lb figcaption{display:flex;gap:16px;align-items:center;font-size:13px;color:var(--muted);flex-wrap:wrap;justify-content:center}
-.lb .x{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--text);font-size:22px;cursor:pointer}
-
 /* rules */
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
 @media (max-width:760px){.rules{grid-template-columns:1fr}}
@@ -179,7 +152,7 @@ footer .brand{color:var(--text)}
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/transparent/CS_2026_transparent_128.png" alt=""><span>COBALT SKIES 2026</span></a>
     <nav aria-label="Sections">
-      <a href="#elements">Story</a><a href="#logo">Logo</a><a href="#palette">Colour</a><a href="#type">Type</a><a href="#templates">Templates</a><a href="#rules">Rules</a>
+      <a href="#elements">Story</a><a href="#logo">Logo</a><a href="#palette">Colour</a><a href="#type">Type</a><a href="#rules">Rules</a>
     </nav>
   </div>
 </header>
@@ -194,7 +167,7 @@ footer .brand{color:var(--text)}
     <div class="inst">Annual Cultural Fest</div>
     <div class="tagline">Five Elements · One Spirit · Infinite Skies</div>
     <div class="ctas">
-      <a class="btn gold" href="#templates">Explore the templates</a>
+      <a class="btn gold" href="#logo">Get the logo</a>
       <a class="btn" href="assets/CS_2026_ORIGINAL_LOCKED.png" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download master logo</a>
     </div>
     <div class="note">Master artwork locked · Institutional approval pending</div>
@@ -299,24 +272,9 @@ footer .brand{color:var(--text)}
   </div>
 </section>
 
-<section id="templates">
-  <div class="wrap">
-    <div class="thead">
-      <div>
-        <div class="eyebrow">05 · Ready-to-use graphics</div>
-        <h2>Campaign and event templates</h2>
-        <p class="lead">Nineteen PNG starting points built on the locked emblem. Add approved event details in your design editor. No dates, artists or sponsors have been filled in.</p>
-      </div>
-      <a class="btn" href="guidelines/TEMPLATE_INDEX.csv" download>Template index (CSV)</a>
-    </div>
-    <div class="filters" role="group" aria-label="Filter templates" id="filters"></div>
-    <div class="tgrid" id="tgrid"></div>
-  </div>
-</section>
-
 <section id="rules">
   <div class="wrap">
-    <div class="eyebrow">06 · Production standards</div>
+    <div class="eyebrow">05 · Production standards</div>
     <h2>Keep the identity consistent</h2>
     <div class="rules">
       <div class="card yes"><h3>Always</h3><ul>
@@ -351,10 +309,6 @@ footer .brand{color:var(--text)}
   </div>
 </footer>
 
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Template preview">
-  <button class="x" id="lbx" aria-label="Close preview">×</button>
-  <figure><img id="lbimg" alt=""><figcaption><span id="lbcap"></span><a class="btn gold" id="lbdl" download>Download PNG</a></figcaption></figure>
-</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -371,18 +325,6 @@ pal.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
 
 const view=document.getElementById('view');
 document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));view.style.setProperty('--bgv',b.dataset.bg)}));
-
-const T=[['instagram_square_1080',1080,1080,'social','Instagram post'],['instagram_portrait_1080x1350',1080,1350,'social','Instagram portrait'],['instagram_story_1080x1920',1080,1920,'social','Instagram story'],['reel_cover_1080x1920',1080,1920,'social','Reel cover'],['event_announcement_1080x1350',1080,1350,'campaign','Event announcement'],['artist_reveal_1080x1350',1080,1350,'campaign','Artist reveal'],['registration_1080x1350',1080,1350,'campaign','Registration'],['countdown_1080x1350',1080,1350,'campaign','Countdown'],['event_schedule_1080x1350',1080,1350,'campaign','Event schedule'],['sponsor_1080x1350',1080,1350,'campaign','Sponsor'],['website_hero_1920x1080',1920,1080,'stage','Website hero'],['stage_led_3840x2160',3840,2160,'stage','Stage LED wall'],['stage_side_screen_1080x1920',1080,1920,'stage','Stage side screen'],['banner_2400x800',2400,800,'print','Banner'],['certificate_header_2400x800',2400,800,'print','Certificate header'],['tshirt_back_1200',1200,1200,'merch','T-shirt back'],['hoodie_back_1200',1200,1200,'merch','Hoodie back'],['lanyard_badge_900',900,900,'merch','Lanyard badge'],['profile_avatar_900',900,900,'social','Profile avatar']];
-const cats=[['all','All'],['social','Social'],['campaign','Campaign'],['stage','Stage & web'],['print','Print'],['merch','Merch']];
-const fl=document.getElementById('filters'),grid=document.getElementById('tgrid');
-fl.innerHTML=cats.map(([k,l],i)=>`<button data-k="${k}" aria-pressed="${i===0}">${l}<em>${k==='all'?T.length:T.filter(t=>t[3]===k).length}</em></button>`).join('');
-grid.innerHTML=T.map(([f,w,h,c,n])=>`<article class="tile" data-c="${c}"><button class="thumb" data-f="${f}" data-n="${n}" aria-label="Preview ${n}"><img loading="lazy" src="templates/${f}.png" alt="${n} template"></button><div class="foot"><div><b>${n}</b><small>${w} × ${h} px</small></div><a href="templates/${f}.png" download>Download ↓</a></div></article>`).join('');
-fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  grid.querySelectorAll('.tile').forEach(t=>t.hidden=!(b.dataset.k==='all'||t.dataset.c===b.dataset.k))});
-const lb=document.getElementById('lb'),li=document.getElementById('lbimg');let last;
-grid.addEventListener('click',e=>{const b=e.target.closest('.thumb');if(!b)return;last=b;li.src=`templates/${b.dataset.f}.png`;li.alt=b.dataset.n;document.getElementById('lbcap').textContent=b.dataset.n;document.getElementById('lbdl').href=li.src;lb.hidden=false;document.getElementById('lbx').focus()});
-function closeLb(){lb.hidden=true;li.removeAttribute('src');last&&last.focus()}
-document.getElementById('lbx').onclick=closeLb;lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
 
 const links=[...document.querySelectorAll('.nav nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
